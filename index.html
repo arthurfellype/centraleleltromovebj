@@ -1,0 +1,840 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Central das Motos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: cabeçalho fixo com abas roláveis; conteúdo numa coluna de até 1080px; formulários abrem em painel sobreposto. */
+:root{
+  --bg:#E9EFEC; --surface:#F7FAF8; --surface-2:#DCE6E1; --ink:#12232B; --ink-2:#4A5F68; --line:#C3D1CB;
+  --accent:#2447E0; --accent-ink:#FFFFFF; --accent-soft:#DCE4FF;
+  --good:#0F7A4B; --good-soft:#D2EFE1; --warn:#9A5A08; --warn-soft:#F7E4C4; --bad:#B3261E; --bad-soft:#F6D9D6;
+  --f-display:'Archivo','Arial Narrow',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E181D; --surface:#15232A; --surface-2:#1F313A; --ink:#E4EEF0; --ink-2:#98AEB5; --line:#2B4049;
+    --accent:#86A0FF; --accent-ink:#0B1220; --accent-soft:#1E2B57;
+    --good:#4FD39A; --good-soft:#133B2B; --warn:#F0B35A; --warn-soft:#3D2C0F; --bad:#FF8A80; --bad-soft:#431C19;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E181D; --surface:#15232A; --surface-2:#1F313A; --ink:#E4EEF0; --ink-2:#98AEB5; --line:#2B4049;
+  --accent:#86A0FF; --accent-ink:#0B1220; --accent-soft:#1E2B57;
+  --good:#4FD39A; --good-soft:#133B2B; --warn:#F0B35A; --warn-soft:#3D2C0F; --bad:#FF8A80; --bad-soft:#431C19;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font:400 15px/1.5 var(--f-body);
+  padding-block:0 96px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1320px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:30px;font-weight:800;line-height:1.1}
+h2{font-size:20px;font-weight:700}
+h3{font-size:17px;font-weight:700;line-height:1.25}
+p{margin:0}
+.muted{color:var(--ink-2)}
+.small{font-size:13px}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:500}
+.grow{flex:1}
+.eyebrow{font:600 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+
+/* menu: lateral no desktop, barra no topo no celular */
+.shell{display:block}
+.side{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;padding-top:12px}
+.brand{order:1;display:flex;align-items:center;gap:9px;font:800 19px/1 var(--f-display);letter-spacing:-.01em;padding-bottom:6px}
+.mark{width:15px;height:21px;background:var(--accent);clip-path:polygon(62% 0,0 58%,42% 58%,30% 100%,100% 38%,58% 38%);flex:none}
+.side-foot{order:2;margin-left:auto;display:flex;gap:8px;align-items:center;padding-bottom:6px}
+.tabs{order:3;width:100%;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;gap:6px;align-items:center;padding:10px 12px;font:600 14px var(--f-body);color:var(--ink-2);border-bottom:3px solid transparent;white-space:nowrap;text-decoration:none}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+@media (min-width:860px){
+  .shell{display:grid;grid-template-columns:216px minmax(0,1fr);column-gap:28px}
+  .side{flex-direction:column;flex-wrap:nowrap;align-items:stretch;height:calc(100dvh - env(safe-area-inset-top,0px));border-bottom:0;border-right:1px solid var(--line);padding:24px 16px 24px 0;gap:24px;overflow-y:auto}
+  .brand{padding-bottom:0}
+  .tabs{flex-direction:column;overflow:visible;gap:2px;width:auto}
+  .tab{justify-content:space-between;border-bottom:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;padding:10px 12px}
+  .tab[aria-current="page"]{background:var(--surface);border-left-color:var(--accent)}
+  .side-foot{order:4;margin:auto 0 0;flex-direction:column;align-items:stretch;padding-bottom:0}
+  .side-foot .chip{justify-content:center}
+}
+.link{font-size:13px;color:var(--accent);text-decoration:none;font-weight:500}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lrow.s3{grid-template-columns:1fr auto 64px}
+.dot{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn-soft);color:var(--warn);font:600 11px/18px var(--f-body);text-align:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--f-body);color:var(--ink-2);padding:6px 9px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--ink-2)}
+.chip.on i{background:var(--good)}
+.chip.off i{background:var(--warn)}
+
+/* botões e campos */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 14px var(--f-body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--ink-2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:34px;padding:5px 11px;font-size:13px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn[disabled]{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:400 16px/1.4 var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;min-width:0}
+textarea{resize:vertical}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld>span{font:500 13px var(--f-body);color:var(--ink-2)}
+.two,.three{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.three{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.hint{font-size:13px;color:var(--ink-2)}
+.hint.warn{color:var(--warn);background:var(--warn-soft);padding:8px 10px;border-radius:8px}
+
+/* estrutura das telas */
+main{display:flex;flex-direction:column;gap:20px;padding-block:22px}
+.head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;justify-content:space-between}
+.head p{margin-top:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input[type=search]{width:min(260px,100%)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface);max-width:100%}
+.seg button{border:0;background:transparent;color:var(--ink-2);font:500 13px var(--f-body);padding:8px 12px;cursor:pointer;min-height:36px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:99px;padding:6px 12px;font:500 13px var(--f-body);cursor:pointer;min-height:34px}
+.pill[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.row>div{min-width:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tag{display:inline-block;font:600 11px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:5px 7px;border-radius:5px;background:var(--surface-2);color:var(--ink-2)}
+.tag.ok{background:var(--good-soft);color:var(--good)}
+.tag.low{background:var(--warn-soft);color:var(--warn)}
+.tag.out{background:var(--bad-soft);color:var(--bad)}
+.tag.ex{background:var(--accent-soft);color:var(--accent)}
+.specs{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--ink-2);font-size:13px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding-top:12px;border-top:1px solid var(--line)}
+.kv dt{font-size:12px;color:var(--ink-2)}
+.kv dd{margin:2px 0 0;font:500 15px var(--f-mono);font-variant-numeric:tabular-nums}
+.qty{text-align:right;flex:none}
+.qty b{display:block;font:800 26px/1 var(--f-display)}
+.qty span{font-size:12px;color:var(--ink-2)}
+.copytext{white-space:pre-wrap;font-size:14px;color:var(--ink);background:var(--surface-2);border-radius:8px;padding:10px 12px;max-height:9.5em;overflow:auto;overflow-wrap:anywhere}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:28px 20px;text-align:center;color:var(--ink-2);display:flex;flex-direction:column;gap:12px;align-items:center}
+.note{background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px}
+
+/* painel e números */
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{background:var(--surface);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile.big{grid-column:span 2;background:var(--ink);color:var(--bg)}
+.tile.big .eyebrow{color:inherit;opacity:.7}
+.tile .v{font:800 28px/1.1 var(--f-display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.tile.big .v{font-size:42px}
+.tile .s{font-size:13px;color:var(--ink-2)}
+.tile.big .s{color:inherit;opacity:.75}
+.pos{color:var(--good)}
+.neg{color:var(--bad)}
+.tile.big .pos,.tile.big .neg{color:inherit}
+@media (max-width:520px){.tile.big{grid-column:span 1}}
+.alerts{display:flex;flex-direction:column;gap:8px}
+.alert{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.alert.warn{border-left:4px solid var(--warn)}
+.alert.bad{border-left:4px solid var(--bad)}
+.alert .t{min-width:0;font-size:14px}
+.alert .t small{display:block;color:var(--ink-2)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.br{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;font-size:13px}
+.br .bt{height:12px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.br .bt i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.br.neg .bt i{background:var(--bad)}
+.br .bl{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .bv{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.two-col{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.lrow{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:inherit;font:inherit;padding:12px 14px;cursor:pointer;min-height:56px}
+.lrow:hover{background:var(--surface-2)}
+.lrow .lm{min-width:0}
+.lrow .lm b{display:block;font-weight:500;overflow-wrap:anywhere}
+.lrow .lm small{color:var(--ink-2)}
+.lrow .lv{text-align:right}
+.lrow .ld{color:var(--ink-2);font-size:13px}
+
+/* painel sobreposto e aviso */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(6,14,18,.6);display:flex;align-items:flex-end;justify-content:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.sheet{background:var(--surface);color:var(--ink);width:min(580px,100%);max-height:94%;overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+@media (min-width:640px){.scrim{align-items:center}.sheet{border-radius:16px;max-height:90%;padding-bottom:18px}}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheet form{display:flex;flex-direction:column;gap:14px}
+.sacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:4px}
+.err{color:var(--bad);background:var(--bad-soft);padding:8px 10px;border-radius:8px;font-size:14px}
+.calcbox{border:1px dashed var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.vars{display:flex;flex-wrap:wrap;gap:6px}
+.vars button{font:500 12px var(--f-mono);padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.arts{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.art{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.art .im{width:100%;max-width:100%;border-radius:8px;overflow:hidden;background:var(--surface-2)}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.art small{color:var(--ink-2);padding:0 4px 4px;overflow-wrap:anywhere}
+.preview{max-width:100%;max-height:260px;border-radius:8px;object-fit:contain;align-self:center}
+</style>
+
+<div class="wrap"><div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>Central das Motos</span></div>
+    <nav class="tabs" id="tabs" aria-label="Seções"></nav>
+    <div class="side-foot">
+      <span class="chip" id="mode"><i></i><span>Conectando…</span></span>
+      <button class="btn ghost sm" data-act="backup">Backup</button>
+    </div>
+  </aside>
+  <main id="view"></main>
+</div></div>
+<div id="toast-host" aria-live="polite"></div>
+
+<script>
+(()=>{
+'use strict';
+const KEY='central-das-motos-v1';
+const COLS=['motos','copys','anuncios','artes','lancs','leads'];
+const S={motos:[],copys:[],anuncios:[],artes:[],lancs:[],leads:[]};
+const UI={tab:'painel',q:'',cat:'Todas',per:'mes',tipo:'todos',sub:'desc',fm:'todas',ls:'abertos',ctx:{motoId:'',nome:'',tel:''}};
+const TABS=[['painel','Dashboard'],['estoque','Estoque'],['copys','Copys'],['anuncios','Anúncios'],['financeiro','Financeiro'],['clientes','Clientes']];
+const CATS_COPY=['Primeiro contato','Ficha técnica','Preço e pagamento','Dúvidas e objeções','Follow-up','Pós-venda'];
+const PLATS=['Instagram','Facebook Marketplace','OLX','Mercado Livre','Status do WhatsApp','Outro'];
+const CATS_GASTO=['Anúncio e tráfego','Frete e entrega','Embalagem','Peças e garantia','Taxas e maquininha','Ferramentas e assinaturas','Outros'];
+const FORMATOS=[['feed','Feed 4:5','4/5'],['story','Story 9:16','9/16'],['quad','Quadrado 1:1','1/1'],['outro','Outro','4/3']];
+const STATUS=['Novo','Conversando','Proposta','Fechado','Perdido'];
+const PGTO=['Pix','Dinheiro','Cartão de crédito','Cartão de débito','Transferência'];
+const VARS=['nome','modelo','cor','preco','potencia','bateria','autonomia','velocidade','estoque'];
+
+let db=null,assetsApi=null,dl=null,mode='boot',loaded={},slow=false;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtBRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const brl=n=>fmtBRL.format(Number(n)||0);
+const n0=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
+const r2=n=>Math.round(n*100)/100;
+const pct=n=>Math.round(n*100)+'%';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const iso=d=>d.toLocaleDateString('sv-SE');
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const diffDays=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5);
+const fmtDate=s=>{if(!s)return '';const p=s.split('-');return p[2]+'/'+p[1]};
+const sum=(l,f)=>l.reduce((a,x)=>a+(Number(f(x))||0),0);
+const clean=o=>JSON.parse(JSON.stringify(o));
+const byId=(c,id)=>S[c].find(x=>x.id===id);
+
+/* ---------- armazenamento ---------- */
+function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function loadLocal(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);COLS.forEach(c=>{S[c]=Array.isArray(o[c])?o[c]:[]})}}catch(e){}}
+function ready(){return mode==='local'||(mode==='db'&&COLS.every(c=>loaded[c]))}
+async function putMany(items){
+  items.forEach(([c,o])=>{const i=S[c].findIndex(x=>x.id===o.id);if(i>=0)S[c][i]=o;else S[c].push(o)});
+  if(mode==='db'){
+    try{for(const [c,o] of items)await db.collection(c).doc(o.id).set(clean(o))}
+    catch(e){console.error(e);toast('Não consegui salvar agora. Confira a conexão e tente de novo.')}
+  }else persistLocal();
+  render();
+}
+const put=(c,o)=>putMany([[c,o]]);
+async function delMany(items){
+  items.forEach(([c,id])=>{S[c]=S[c].filter(x=>x.id!==id)});
+  if(mode==='db'){
+    try{for(const [c,id] of items)await db.collection(c).doc(id).delete()}
+    catch(e){console.error(e);toast('Não consegui excluir agora. Tente de novo.')}
+  }else persistLocal();
+  render();
+}
+
+/* ---------- cálculos ---------- */
+function inPeriod(list,p){
+  if(p==='tudo')return list;
+  const t=today();const start=p==='mes'?t.slice(0,8)+'01':addDays(t,-29);
+  return list.filter(x=>x.data>=start);
+}
+function calc(list){
+  const receita=sum(list.filter(x=>x.tipo==='venda'),x=>x.valor);
+  const cmv=sum(list.filter(x=>x.tipo==='venda'),x=>x.custo);
+  const gastos=sum(list.filter(x=>x.tipo==='gasto'),x=>x.valor);
+  const compras=sum(list.filter(x=>x.tipo==='compra'),x=>x.valor);
+  const lucro=receita-cmv-gastos;
+  return{receita,cmv,gastos,compras,lucro,margem:receita?lucro/receita:0,vendas:list.filter(x=>x.tipo==='venda').length};
+}
+function fora(m){return n0(m.potencia)>1000||n0(m.vel)>32}
+function stockState(m){return m.qtd<=0?['out','Esgotada']:(m.qtd<=n0(m.minimo)?['low','Estoque baixo']:['ok','Em estoque'])}
+function dueLeads(){const t=today();return S.leads.filter(l=>l.prox&&l.prox<=t&&l.status!=='Fechado'&&l.status!=='Perdido')}
+function lowMotos(){return S.motos.filter(m=>m.qtd<=n0(m.minimo))}
+function ctxMoto(){return byId('motos',UI.ctx.motoId)||S.motos.find(m=>m.qtd>0)||S.motos[0]}
+
+/* ---------- textos ---------- */
+function fill(t,m,ctx){
+  const v={nome:ctx.nome,modelo:m&&m.nome,cor:m&&m.cor,preco:m&&m.preco?brl(m.preco):'',potencia:m&&m.potencia?m.potencia+' W':'',bateria:m&&m.bateria,autonomia:m&&m.autonomia?'até '+m.autonomia+' km':'',velocidade:m&&m.vel?m.vel+' km/h':'',estoque:m?String(m.qtd):''};
+  return String(t).replace(/\{(\w+)\}/g,(a,k)=>(k in v&&v[k])?v[k]:'['+k+']');
+}
+function waLink(text,tel){
+  let d=String(tel||'').replace(/\D/g,'');
+  if(d.length===10||d.length===11)d='55'+d;
+  return 'https://wa.me/'+d+(text?'?text='+encodeURIComponent(text):'');
+}
+function gerarAnuncio(m,plat){
+  const specs=[];
+  if(m.potencia)specs.push('Motor de '+m.potencia+' W');
+  if(m.bateria)specs.push('Bateria '+m.bateria);
+  if(m.autonomia)specs.push('Autonomia de até '+m.autonomia+' km');
+  if(m.vel)specs.push('Velocidade máxima de '+m.vel+' km/h');
+  const dentro=!fora(m)&&n0(m.potencia)>0;
+  const titulo='Moto elétrica '+m.nome+(m.cor?' '+m.cor:'');
+  const preco=m.preco?brl(m.preco)+' à vista no Pix':'';
+  const pronta=m.qtd>0?'Pronta entrega.':'';
+  let texto,tags='';
+  if(plat==='Instagram'||plat==='Status do WhatsApp'){
+    texto='⚡ '+m.nome+(m.cor?' · '+m.cor:'')+'\n\n'+specs.map(s=>'• '+s).join('\n')+'\n\n'+[preco,pronta].filter(Boolean).join('\n')+'\n\nChama no WhatsApp e garanta a sua.';
+    tags='#motoeletrica #scooter #mobilidadeurbana'+(dentro?' #autopropelido':'');
+  }else{
+    texto=titulo+'\n\n'+specs.map(s=>'- '+s).join('\n')+'\n\n'+(m.obs?m.obs+'\n\n':'')+[preco,pronta,'Aceito Pix e cartão.'].filter(Boolean).join('\n')+'\nChame no WhatsApp para mais fotos e combinar a entrega.';
+  }
+  return{titulo,texto,tags};
+}
+
+/* ---------- utilidades de interface ---------- */
+let toastT=null;
+function toast(msg){
+  const h=$('#toast-host');h.innerHTML='<div class="toast">'+esc(msg)+'</div>';
+  clearTimeout(toastT);toastT=setTimeout(()=>{h.innerHTML=''},2400);
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);toast('Copiado');return}catch(e){}
+  try{
+    const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0;top:0';
+    document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();
+    if(ok){toast('Copiado');return}
+  }catch(e){}
+  openSheet({title:'Copie o texto',body:'<textarea id="manual" rows="9" readonly>'+esc(text)+'</textarea><p class="hint">Seu navegador bloqueou a cópia automática. Selecione o texto e copie.</p>',onMount:f=>{const t=f.querySelector('#manual');t.focus();t.select()}});
+}
+const inp=(name,label,val,o={})=>`<label class="fld"><span>${label}</span><input name="${name}" type="${o.type||'text'}" value="${esc(val==null?'':val)}"${o.step?` step="${o.step}"`:''}${o.req?' required':''}${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.min!=null?` min="${o.min}"`:''}${o.inputmode?` inputmode="${o.inputmode}"`:''}${o.id?` id="${o.id}"`:''} autocomplete="off"></label>`;
+const num=(name,label,val,o={})=>inp(name,label,val,{...o,type:'number',step:o.step||'any',inputmode:'decimal'});
+const sel=(name,label,opts,val,o={})=>`<label class="fld"><span>${label}</span><select name="${name}"${o.id?` id="${o.id}"`:''}${o.req?' required':''}>${opts.map(x=>{const v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return`<option value="${esc(v)}"${String(v)===String(val)?' selected':''}>${esc(l)}</option>`}).join('')}</select></label>`;
+const area=(name,label,val,o={})=>`<label class="fld"><span>${label}</span><textarea name="${name}" rows="${o.rows||4}"${o.req?' required':''}${o.id?` id="${o.id}"`:''}>${esc(val||'')}</textarea></label>`;
+const motoOpts=(withNone,noneLabel)=>(withNone?[['',noneLabel||'Nenhuma']]:[]).concat(S.motos.map(m=>[m.id,m.nome+(m.cor?' · '+m.cor:'')]));
+
+let sheetEl=null,lastFocus=null;
+function closeSheet(){
+  if(!sheetEl)return;sheetEl.remove();sheetEl=null;document.body.style.overflow='';
+  if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}
+}
+function openSheet(o){
+  closeSheet();lastFocus=document.activeElement;
+  const el=document.createElement('div');el.className='scrim';
+  el.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(o.title)}"><div class="sh"><h2>${esc(o.title)}</h2><button type="button" class="btn ghost sm" data-close>Fechar</button></div><form id="sf">${o.body}<p class="err" id="sferr" role="alert" hidden></p><div class="sacts">${o.onDelete?`<button type="button" class="btn danger" id="sdel">${esc(o.delLabel||'Excluir')}</button>`:''}<span class="grow"></span><button type="button" class="btn" data-close>${o.onSubmit?'Cancelar':'Fechar'}</button>${o.onSubmit?`<button type="submit" class="btn pri" id="ssave">${esc(o.save||'Salvar')}</button>`:''}</div></form></div>`;
+  document.body.appendChild(el);sheetEl=el;document.body.style.overflow='hidden';
+  const f=el.querySelector('#sf');
+  el.addEventListener('mousedown',e=>{if(e.target===el)closeSheet()});
+  el.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeSheet));
+  const err=m=>{const p=el.querySelector('#sferr');p.textContent=m;p.hidden=!m};
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const btn=el.querySelector('#ssave');if(btn)btn.disabled=true;
+    try{
+      const r=await o.onSubmit(Object.fromEntries(new FormData(f)),f);
+      if(typeof r==='string'){err(r);if(btn)btn.disabled=false;return}
+      closeSheet();
+    }catch(ex){console.error(ex);err('Algo deu errado ao salvar. Tente de novo.');if(btn)btn.disabled=false}
+  });
+  if(o.onDelete){
+    const d=el.querySelector('#sdel');let armed=false,t=null;
+    d.addEventListener('click',async()=>{
+      if(!armed){armed=true;d.textContent='Confirmar exclusão';t=setTimeout(()=>{armed=false;d.textContent=o.delLabel||'Excluir'},4000);return}
+      clearTimeout(t);await o.onDelete();closeSheet();
+    });
+  }
+  if(o.onMount)o.onMount(f,el);
+  if(!o.noFocus){const first=f.querySelector('input:not([type=file]),select,textarea');if(first&&!o.onMount)first.focus()}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetEl)closeSheet()});
+
+/* ---------- telas ---------- */
+const tileHtml=(l,v,s,cls)=>`<div class="tile ${cls||''}"><span class="eyebrow">${l}</span><span class="v num">${v}</span>${s?`<span class="s">${s}</span>`:''}</div>`;
+const barsHtml=rows=>{
+  const mx=Math.max(1,...rows.map(r=>Math.abs(r.v)));
+  return'<div class="bars">'+rows.map(r=>`<div class="br ${r.v<0?'neg':''}"><span class="bl" title="${esc(r.l)}">${esc(r.l)}</span><div class="bt"><i style="width:${Math.max(r.v?2:0,Math.abs(r.v)/mx*100)}%"></i></div><span class="bv">${brl(r.v)}</span></div>`).join('')+'</div>';
+};
+const emptyHtml=(msg,btn)=>`<div class="empty"><p>${msg}</p>${btn||''}</div>`;
+const headHtml=(t,sub,tools)=>`<div class="head"><div><h1>${t}</h1>${sub?`<p class="muted">${sub}</p>`:''}</div>${tools?`<div class="tools">${tools}</div>`:''}</div>`;
+const segHtml=(k,opts)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button type="button" data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${UI[k]===v}">${l}</button>`).join('')}</div>`;
+const pills=(k,opts)=>`<div class="chips" role="group">${opts.map(([v,l])=>`<button type="button" class="pill" data-act="set" data-k="${k}" data-v="${esc(v)}" aria-pressed="${UI[k]===v}">${esc(l)}</button>`).join('')}</div>`;
+
+function lucroMeses(){
+  const out=[];const d=new Date();
+  for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);const k=iso(x).slice(0,7);const c=calc(S.lancs.filter(y=>y.data.slice(0,7)===k));out.push({l:x.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}).replace('.',''),v:c.lucro})}
+  return out;
+}
+function gastoCats(rows){
+  const cats={};rows.filter(x=>x.tipo==='gasto').forEach(x=>{const k=x.cat||'Outros';cats[k]=(cats[k]||0)+x.valor});
+  return Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l,v}));
+}
+function lancUl(l){
+  return'<ul class="list">'+l.map(x=>{
+    const venda=x.tipo==='venda',compra=x.tipo==='compra';
+    const sub=venda?`Lucro ${brl(x.valor-x.custo)}${x.cliente?' · '+esc(x.cliente):''}`:esc([x.cat,x.motoNome].filter(Boolean).join(' · '));
+    return `<li><button class="lrow" data-act="lanc" data-id="${x.id}"><span class="ld num">${fmtDate(x.data)}</span><span class="lm"><b>${esc(x.desc)} ${x.ex?'<span class="tag ex">Exemplo</span>':''}</b><small>${sub}</small></span><span class="lv num ${venda?'pos':(compra?'':'neg')}">${venda?'+':'−'}${brl(x.valor)}</span></button></li>`;
+  }).join('')+'</ul>';
+}
+function viewPainel(){
+  if(!S.motos.length&&!S.lancs.length&&!S.copys.length&&!S.leads.length){
+    return `<div class="head"><div><h1>Vamos começar</h1><p class="muted">Cadastre sua primeira moto ou veja o app já preenchido com exemplos.</p></div></div>
+    <div class="panel">
+      <div class="two-col">
+        <div><h3>Estoque</h3><p class="muted small">Modelos, custo, preço, quantidade e aviso de estoque baixo.</p></div>
+        <div><h3>Copys e anúncios</h3><p class="muted small">Mensagens de WhatsApp que se preenchem sozinhas com a ficha da moto, descrições e artes.</p></div>
+        <div><h3>Financeiro</h3><p class="muted small">Cada venda baixa o estoque e calcula o lucro. Gastos entram na conta.</p></div>
+        <div><h3>Clientes</h3><p class="muted small">Quem pediu preço, qual moto e quando chamar de novo.</p></div>
+      </div>
+      <div class="tools"><button class="btn pri" data-act="moto-new">Cadastrar a primeira moto</button><button class="btn" data-act="exemplos">Carregar exemplos</button></div>
+    </div>`;
+  }
+  const rows=inPeriod(S.lancs,UI.per),r=calc(rows);
+  const un=sum(S.motos,m=>m.qtd),cap=sum(S.motos,m=>m.qtd*m.custo),pot=sum(S.motos,m=>m.qtd*m.preco);
+  const lb={mes:'do mês','30':'dos últimos 30 dias',tudo:'total'}[UI.per];
+  const al=[];
+  lowMotos().forEach(m=>al.push(`<div class="alert warn"><div class="t">${esc(m.nome)}<small>${m.qtd<=0?'Esgotada':m.qtd+' un. em estoque (avisar com '+n0(m.minimo)+')'}</small></div><button class="btn sm" data-act="repor" data-id="${m.id}">Repor</button></div>`));
+  dueLeads().forEach(l=>{const d=diffDays(today(),l.prox);al.push(`<div class="alert ${d>0?'bad':'warn'}"><div class="t">${esc(l.nome)}<small>${d>0?'Follow-up atrasado há '+d+(d>1?' dias':' dia'):'Follow-up hoje'}${l.motoId&&byId('motos',l.motoId)?' · '+esc(byId('motos',l.motoId).nome):''}</small></div><a class="btn sm" target="_blank" rel="noopener" href="${waLink('',l.tel)}">WhatsApp</a></div>`)});
+  S.motos.filter(fora).forEach(m=>al.push(`<div class="alert warn"><div class="t">${esc(m.nome)}<small>Acima de 1000 W ou 32 km/h. Pode não ser autopropelida e exigir registro e habilitação.</small></div><button class="btn sm" data-act="moto-edit" data-id="${m.id}">Ver</button></div>`));
+  const catRows=gastoCats(rows);
+  const motos=S.motos.slice().sort((a,b)=>a.qtd-b.qtd);
+  const recent=S.lancs.slice().sort((a,b)=>(b.data+b.id).localeCompare(a.data+a.id)).slice(0,6);
+  return `${headHtml('Dashboard','Financeiro e estoque num só lugar.','<button class="btn pri" data-act="venda">Registrar venda</button><button class="btn" data-act="gasto-new">Novo gasto</button>')}
+  ${mode==='local'?'<div class="note">Seus dados ficam só neste navegador. Baixe um backup de vez em quando em Backup.</div>':''}
+  <div class="tools">${segHtml('per',[['mes','Este mês'],['30','30 dias'],['tudo','Tudo']])}</div>
+  <div class="tiles">
+    ${tileHtml('Lucro '+lb,`<span class="${r.lucro<0?'neg':''}">${brl(r.lucro)}</span>`,r.vendas?r.vendas+(r.vendas>1?' vendas':' venda')+' · margem '+pct(r.margem):'Nenhuma venda no período','big')}
+    ${tileHtml('Receita',brl(r.receita),'Custo das motos '+brl(r.cmv))}
+    ${tileHtml('Gastos',brl(r.gastos),'Anúncios, frete, taxas')}
+    ${tileHtml('Em estoque',un+' un.',S.motos.length+(S.motos.length===1?' modelo':' modelos'))}
+    ${tileHtml('Dinheiro parado',brl(cap),'Valor de venda '+brl(pot))}
+  </div>
+  ${al.length?'<section class="alerts" aria-label="Atenção"><h2>Pede atenção</h2>'+al.join('')+'</section>':''}
+  <div class="two-col">
+    <section class="panel"><h2>Lucro por mês</h2>${barsHtml(lucroMeses())}</section>
+    <section class="panel"><h2>Gastos por categoria</h2>${catRows.length?barsHtml(catRows):'<p class="muted small">Nenhum gasto no período.</p>'}</section>
+  </div>
+  <div class="two-col">
+    <section class="alerts"><div class="phead"><h2>Estoque</h2><a class="link" href="#estoque">Ver tudo</a></div>${motos.length?'<ul class="list">'+motos.map(m=>{const[st,l2]=stockState(m);return `<li><button class="lrow s3" data-act="moto-edit" data-id="${m.id}"><span class="lm"><b>${esc(m.nome)}${m.cor?' · '+esc(m.cor):''}</b><small>Em estoque ${brl(m.qtd*m.custo)} ao custo</small></span><span class="tag ${st}">${l2}</span><span class="lv num"><b>${m.qtd}</b> un.</span></button></li>`}).join('')+'</ul>':emptyHtml('Nenhuma moto cadastrada.')}</section>
+    <section class="alerts"><div class="phead"><h2>Últimas movimentações</h2><a class="link" href="#financeiro">Ver tudo</a></div>${recent.length?lancUl(recent):emptyHtml('Nenhum lançamento ainda.')}</section>
+  </div>`;
+}
+
+function listMotos(){
+  const q=UI.q.toLowerCase();
+  const l=S.motos.filter(m=>!q||(m.nome+' '+(m.cor||'')).toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome));
+  if(!l.length)return S.motos.length?emptyHtml('Nenhuma moto com esse nome.'):emptyHtml('Nenhuma moto cadastrada ainda.','<button class="btn pri" data-act="moto-new">Cadastrar moto</button>');
+  return'<div class="grid">'+l.map(m=>{
+    const[st,lb]=stockState(m);const mg=m.preco?(m.preco-m.custo)/m.preco:0;
+    return `<article class="card"><div class="row"><div><h3>${esc(m.nome)} ${m.ex?'<span class="tag ex">Exemplo</span>':''}</h3><p class="muted small">${esc([m.cor,m.bateria].filter(Boolean).join(' · '))||'&nbsp;'}</p></div><div class="qty"><b class="num">${m.qtd}</b><span class="tag ${st}">${lb}</span></div></div>
+      <div class="specs">${m.potencia?`<span>${m.potencia} W</span>`:''}${m.autonomia?`<span>${m.autonomia} km</span>`:''}${m.vel?`<span>${m.vel} km/h</span>`:''}</div>
+      ${fora(m)?'<p class="hint warn">Acima de 1000 W ou 32 km/h. Confira se ainda cabe como autopropelida.</p>':''}
+      <dl class="kv"><div><dt>Custo</dt><dd>${brl(m.custo)}</dd></div><div><dt>Preço</dt><dd>${brl(m.preco)}</dd></div><div><dt>Margem</dt><dd class="${mg<0?'neg':'pos'}">${pct(mg)}</dd></div></dl>
+      <div class="acts"><button class="btn pri sm" data-act="venda" data-id="${m.id}"${m.qtd<=0?' disabled':''}>Vender</button><button class="btn sm" data-act="repor" data-id="${m.id}">Repor</button><button class="btn sm ghost" data-act="moto-edit" data-id="${m.id}">Editar</button></div></article>`;
+  }).join('')+'</div>';
+}
+function viewEstoque(){
+  const un=sum(S.motos,m=>m.qtd),cap=sum(S.motos,m=>m.qtd*m.custo);
+  return headHtml('Estoque',S.motos.length?un+' unidades em '+S.motos.length+(S.motos.length===1?' modelo':' modelos')+' · '+brl(cap)+' investidos':'Cadastre os modelos que você vende.',
+   `<input type="search" id="q" placeholder="Buscar moto" value="${esc(UI.q)}" data-bind="q" data-refresh="list" aria-label="Buscar moto"><button class="btn pri" data-act="moto-new">Nova moto</button>`)+'<div id="list">'+listMotos()+'</div>';
+}
+
+function listCopys(){
+  const q=UI.q.toLowerCase();
+  const l=S.copys.filter(c=>(UI.cat==='Todas'||c.cat===UI.cat)&&(!q||(c.titulo+' '+c.texto).toLowerCase().includes(q)));
+  if(!l.length)return S.copys.length?emptyHtml('Nenhuma copy nesse filtro.'):emptyHtml('Nenhuma copy salva ainda.','<button class="btn pri" data-act="copy-new">Nova copy</button>');
+  return'<div class="grid">'+l.map(c=>{
+    const m=c.motoId?byId('motos',c.motoId):ctxMoto();const txt=fill(c.texto,m,UI.ctx);
+    return `<article class="card"><div class="row"><div><h3>${esc(c.titulo)} ${c.ex?'<span class="tag ex">Exemplo</span>':''}</h3><p class="muted small">${esc(c.cat)}${c.motoId&&m?' · '+esc(m.nome):''}</p></div></div>
+    <div class="copytext">${esc(txt)}</div>
+    <div class="acts"><button class="btn pri sm" data-act="copy-copy" data-id="${c.id}">Copiar</button><a class="btn sm" target="_blank" rel="noopener" href="${waLink(txt,UI.ctx.tel)}">Abrir no WhatsApp</a><button class="btn sm ghost" data-act="copy-edit" data-id="${c.id}">Editar</button></div></article>`;
+  }).join('')+'</div>';
+}
+function viewCopys(){
+  const m=ctxMoto();
+  return headHtml('Copys de WhatsApp','Escolha a moto e o cliente. O texto se preenche sozinho.','<button class="btn pri" data-act="copy-new">Nova copy</button>')+
+  `<div class="panel"><div class="three">
+    <label class="fld"><span>Moto</span><select id="ctxm" data-bind="ctx.motoId" data-refresh="list">${motoOpts(false).map(o=>`<option value="${o[0]}"${m&&m.id===o[0]?' selected':''}>${esc(o[1])}</option>`).join('')||'<option value="">Cadastre uma moto</option>'}</select></label>
+    <label class="fld"><span>Nome do cliente</span><input id="ctxn" value="${esc(UI.ctx.nome)}" data-bind="ctx.nome" data-refresh="list" autocomplete="off"></label>
+    <label class="fld"><span>WhatsApp do cliente</span><input id="ctxt" type="tel" inputmode="tel" value="${esc(UI.ctx.tel)}" placeholder="(81) 99999-9999" data-bind="ctx.tel" data-refresh="list" autocomplete="off"></label>
+  </div></div>
+  <div class="tools"><input type="search" id="q" placeholder="Buscar copy" value="${esc(UI.q)}" data-bind="q" data-refresh="list" aria-label="Buscar copy"></div>
+  ${pills('cat',[['Todas','Todas']].concat(CATS_COPY.map(c=>[c,c])))}
+  <div id="list">${listCopys()}</div>`;
+}
+
+function listAnuncios(){
+  if(UI.sub==='desc'){
+    const l=S.anuncios.slice().sort((a,b)=>(b.criado||'').localeCompare(a.criado||''));
+    if(!l.length)return emptyHtml('Nenhuma descrição de anúncio ainda.','<button class="btn pri" data-act="anu-new">Nova descrição</button>');
+    return'<div class="grid">'+l.map(a=>{const m=byId('motos',a.motoId);return `<article class="card"><div class="row"><div><h3>${esc(a.titulo)} ${a.ex?'<span class="tag ex">Exemplo</span>':''}</h3><p class="muted small">${esc(a.plat)}${m?' · '+esc(m.nome):''}</p></div></div><div class="copytext">${esc(a.texto)}${a.tags?'\n\n'+esc(a.tags):''}</div><div class="acts"><button class="btn pri sm" data-act="anu-copy" data-id="${a.id}">Copiar</button><button class="btn sm ghost" data-act="anu-edit" data-id="${a.id}">Editar</button></div></article>`}).join('')+'</div>';
+  }
+  const l=S.artes.filter(a=>UI.fm==='todas'||a.motoId===UI.fm);
+  if(!l.length)return emptyHtml(S.artes.length?'Nenhuma arte dessa moto.':'Nenhuma arte guardada ainda. Envie as imagens dos seus anúncios para ter tudo num lugar só.','<button class="btn pri" data-act="arte-new">Adicionar arte</button>');
+  return'<div class="arts">'+l.map(a=>{const m=byId('motos',a.motoId);const f=FORMATOS.find(x=>x[0]===a.formato)||FORMATOS[3];const src=a.img||('/_blob/'+a.assetId);
+    return `<button class="art" data-act="arte-edit" data-id="${a.id}"><div class="im" style="aspect-ratio:${f[2]}"><img src="${esc(src)}" alt="Arte ${esc(f[1])}${m?' da '+esc(m.nome):''}" loading="lazy"></div><small><b>${esc(m?m.nome:'Geral')}</b> · ${esc(f[1])}${a.nota?'<br>'+esc(a.nota):''}</small></button>`}).join('')+'</div>';
+}
+function viewAnuncios(){
+  const tools=UI.sub==='desc'?'<button class="btn pri" data-act="anu-new">Nova descrição</button>':'<button class="btn pri" data-act="arte-new">Adicionar arte</button>';
+  return headHtml('Anúncios','Descrições prontas para cada plataforma e as artes de cada moto.',tools)+
+  `<div class="tools">${segHtml('sub',[['desc','Descrições'],['arte','Artes']])}</div>`+
+  (UI.sub==='arte'?pills('fm',[['todas','Todas']].concat(S.motos.map(m=>[m.id,m.nome]))):'')+
+  '<div id="list">'+listAnuncios()+'</div>';
+}
+
+function listLancs(){
+  const l=inPeriod(S.lancs,UI.per).filter(x=>UI.tipo==='todos'||x.tipo===UI.tipo).sort((a,b)=>(b.data+b.id).localeCompare(a.data+a.id));
+  return l.length?lancUl(l):emptyHtml('Nenhum lançamento neste período.');
+}
+function viewFin(){
+  const rows=inPeriod(S.lancs,UI.per),r=calc(rows);
+  const meses=lucroMeses(),catRows=gastoCats(rows);
+  return headHtml('Financeiro','Lucro = vendas − custo das motos vendidas − gastos. Compras de estoque não entram no lucro, só no dinheiro parado.',
+   '<button class="btn pri" data-act="venda">Registrar venda</button><button class="btn" data-act="gasto-new">Novo gasto</button>')+
+  `<div class="tools">${segHtml('per',[['mes','Este mês'],['30','30 dias'],['tudo','Tudo']])}</div>
+  <div class="tiles">
+    ${tileHtml('Lucro',`<span class="${r.lucro<0?'neg':'pos'}">${brl(r.lucro)}</span>`,r.receita?'Margem '+pct(r.margem):'Sem vendas')}
+    ${tileHtml('Receita',brl(r.receita),r.vendas+(r.vendas===1?' venda':' vendas'))}
+    ${tileHtml('Custo das motos',brl(r.cmv),'Das unidades vendidas')}
+    ${tileHtml('Gastos',brl(r.gastos),'Operação e anúncios')}
+    ${tileHtml('Compras de estoque',brl(r.compras),'Reposição no período')}
+  </div>
+  <div class="two-col"><section class="panel"><h2>Lucro por mês</h2>${barsHtml(meses)}</section>
+  <section class="panel"><h2>Gastos por categoria</h2>${catRows.length?barsHtml(catRows):'<p class="muted small">Nenhum gasto neste período.</p>'}</section></div>
+  <div class="tools"><h2 style="margin-right:auto">Lançamentos</h2>${segHtml('tipo',[['todos','Todos'],['venda','Vendas'],['gasto','Gastos'],['compra','Compras']])}</div>
+  <div id="list">${listLancs()}</div>`;
+}
+
+function listLeads(){
+  const abertos=l=>l.status!=='Fechado'&&l.status!=='Perdido';
+  const q=UI.q.toLowerCase();
+  let l=S.leads.filter(x=>(UI.ls==='abertos'?abertos(x):(UI.ls==='todos'||x.status===UI.ls))&&(!q||(x.nome+' '+(x.tel||'')).toLowerCase().includes(q)));
+  l.sort((a,b)=>(a.prox||'9999').localeCompare(b.prox||'9999'));
+  if(!l.length)return S.leads.length?emptyHtml('Nenhum cliente nesse filtro.'):emptyHtml('Nenhum cliente anotado ainda.','<button class="btn pri" data-act="lead-new">Novo cliente</button>');
+  return'<div class="grid">'+l.map(x=>{
+    const m=byId('motos',x.motoId);let fu='';
+    if(x.prox&&abertos(x)){const d=diffDays(x.prox,today());fu=d<0?`<span class="tag out">Atrasado ${-d}d</span>`:d===0?'<span class="tag low">Chamar hoje</span>':`<span class="tag">Chamar ${fmtDate(x.prox)}</span>`}
+    return `<article class="card"><div class="row"><div><h3>${esc(x.nome)} ${x.ex?'<span class="tag ex">Exemplo</span>':''}</h3><p class="muted small">${esc(x.tel||'Sem telefone')}${m?' · '+esc(m.nome):''}</p></div><span class="tag ${x.status==='Fechado'?'ok':''}">${esc(x.status)}</span></div>
+    ${x.obs?`<p class="small">${esc(x.obs)}</p>`:''}${fu?`<div>${fu}</div>`:''}
+    <div class="acts">${x.tel?`<a class="btn sm" target="_blank" rel="noopener" href="${waLink('',x.tel)}">WhatsApp</a>`:''}${abertos(x)?`<button class="btn pri sm" data-act="lead-venda" data-id="${x.id}">Fechou</button>`:''}<button class="btn sm ghost" data-act="lead-edit" data-id="${x.id}">Editar</button></div></article>`;
+  }).join('')+'</div>';
+}
+function viewClientes(){
+  const due=dueLeads().length;
+  return headHtml('Clientes',due?due+(due>1?' follow-ups para hoje ou atrasados.':' follow-up para hoje ou atrasado.'):'Anote quem pediu preço e quando chamar de novo.',
+   `<input type="search" id="q" placeholder="Buscar cliente" value="${esc(UI.q)}" data-bind="q" data-refresh="list" aria-label="Buscar cliente"><button class="btn pri" data-act="lead-new">Novo cliente</button>`)+
+  pills('ls',[['abertos','Em andamento'],['todos','Todos']].concat(STATUS.map(s=>[s,s])))+'<div id="list">'+listLeads()+'</div>';
+}
+
+const VIEWS={painel:viewPainel,estoque:viewEstoque,copys:viewCopys,anuncios:viewAnuncios,financeiro:viewFin,clientes:viewClientes};
+const LISTS={estoque:listMotos,copys:listCopys,anuncios:listAnuncios,financeiro:listLancs,clientes:listLeads};
+
+function render(){
+  const a=document.activeElement;let keep=null;
+  if(a&&a.id&&$('#view').contains(a))keep={id:a.id,s:a.selectionStart,e:a.selectionEnd};
+  const low=ready()?lowMotos().length:0,due=ready()?dueLeads().length:0;
+  $('#tabs').innerHTML=TABS.map(([id,l])=>`<a class="tab" href="#${id}"${UI.tab===id?' aria-current="page"':''}>${l}${id==='estoque'&&low?`<span class="dot" title="Estoque baixo">${low}</span>`:''}${id==='clientes'&&due?`<span class="dot" title="Follow-ups">${due}</span>`:''}</a>`).join('');
+  const chip=$('#mode');
+  chip.className='chip '+(mode==='db'&&ready()?'on':(mode==='local'||slow?'off':''));
+  chip.querySelector('span').textContent=mode==='boot'?'Conectando…':mode==='local'?'Só neste navegador':(ready()?(slow?'Conexão lenta':'Salvo na nuvem'):'Carregando…');
+  const v=$('#view');
+  if(!ready())v.innerHTML=`<div class="empty"><p>${slow?'Está demorando para conectar. Se continuar assim, recarregue a página.':'Carregando seus dados…'}</p></div>`;
+  else v.innerHTML=VIEWS[UI.tab]();
+  if(keep){const el=document.getElementById(keep.id);if(el){el.focus();try{el.setSelectionRange(keep.s,keep.e)}catch(e){}}}
+}
+function renderList(){const l=$('#list');if(l&&LISTS[UI.tab])l.innerHTML=LISTS[UI.tab]()}
+
+/* ---------- formulários ---------- */
+function sheetMoto(id){
+  const m=byId('motos',id)||{};
+  openSheet({title:id?'Editar moto':'Nova moto',
+  body:`${inp('nome','Modelo',m.nome,{req:1,ph:'Ex.: Urbana 800'})}
+  <div class="two">${inp('cor','Cor',m.cor)}${inp('bateria','Bateria',m.bateria,{ph:'48V 20Ah'})}</div>
+  <div class="three">${num('potencia','Potência (W)',m.potencia)}${num('autonomia','Autonomia (km)',m.autonomia)}${num('vel','Vel. máx. (km/h)',m.vel)}</div>
+  <p class="hint warn" id="conf" hidden>Acima de 1000 W ou 32 km/h. A regra do Contran para autopropelidos pode não valer para este modelo. Confira antes de anunciar como autopropelida.</p>
+  <div class="two">${num('custo','Custo por unidade (R$)',m.custo,{req:1,min:0})}${num('preco','Preço de venda (R$)',m.preco,{req:1,min:0})}</div>
+  <div class="calcbox"><span class="eyebrow">Calculadora de preço</span><div class="two"><label class="fld"><span>Gasto extra por unidade (R$)</span><input id="cx" type="number" step="any" inputmode="decimal" value="0"></label><label class="fld"><span>Margem desejada (%)</span><input id="cm" type="number" step="any" inputmode="decimal" value="30"></label></div><div class="tools"><span>Preço sugerido: <b class="num" id="csug">—</b></span><button type="button" class="btn sm" id="cuse">Usar este preço</button></div></div>
+  <div class="two">${num('qtd','Em estoque (un.)',m.qtd==null?0:m.qtd,{step:1,min:0})}${num('minimo','Avisar quando restar',m.minimo==null?1:m.minimo,{step:1,min:0})}</div>
+  ${area('obs','Observações do anúncio',m.obs,{rows:2})}`,
+  onDelete:id?async()=>delMany([['motos',id]]):null,
+  onMount:(f)=>{
+    const upd=()=>{const c=n0(f.custo.value)+n0($('#cx').value),mg=n0($('#cm').value)/100;const p=(mg<1&&c>0)?c/(1-mg):0;$('#csug').textContent=p?brl(p):'—';$('#csug').dataset.p=p?r2(p):'';$('#conf').hidden=!(n0(f.potencia.value)>1000||n0(f.vel.value)>32)};
+    ['custo','potencia','vel'].forEach(k=>f[k].addEventListener('input',upd));$('#cx').addEventListener('input',upd);$('#cm').addEventListener('input',upd);
+    $('#cuse').addEventListener('click',()=>{const p=$('#csug').dataset.p;if(p){f.preco.value=p;toast('Preço aplicado')}});
+    upd();f.nome.focus();
+  },
+  onSubmit:async d=>{
+    if(!d.nome.trim())return 'Informe o modelo.';
+    await put('motos',{...m,id:m.id||uid(),nome:d.nome.trim(),cor:d.cor.trim(),bateria:d.bateria.trim(),potencia:n0(d.potencia),autonomia:n0(d.autonomia),vel:n0(d.vel),custo:n0(d.custo),preco:n0(d.preco),qtd:Math.max(0,Math.round(n0(d.qtd))),minimo:Math.max(0,Math.round(n0(d.minimo))),obs:d.obs.trim()});
+  }});
+}
+function sheetRepor(id){
+  if(!S.motos.length){toast('Cadastre uma moto primeiro');return}
+  const m0=byId('motos',id)||S.motos[0];
+  openSheet({title:'Repor estoque',
+  body:`${sel('motoId','Moto',motoOpts(false),m0.id,{id:'rm'})}<div class="two">${num('qtd','Quantidade comprada',1,{step:1,min:1,req:1})}${num('custo','Custo por unidade (R$)',m0.custo,{min:0,req:1})}</div>${inp('data','Data',today(),{type:'date',req:1})}${inp('forn','Fornecedor (opcional)','')}<p class="hint" id="rh"></p>`,
+  save:'Registrar compra',
+  onMount:f=>{
+    const upd=()=>{const m=byId('motos',f.motoId.value),q=n0(f.qtd.value),c=n0(f.custo.value);if(m&&q>0){const nc=(m.qtd*m.custo+q*c)/(m.qtd+q);$('#rh').textContent='Total da compra '+brl(q*c)+'. Custo médio passa a ser '+brl(nc)+' e o estoque vai para '+(m.qtd+q)+' un.'}};
+    f.motoId.addEventListener('change',()=>{const m=byId('motos',f.motoId.value);if(m)f.custo.value=m.custo;upd()});f.qtd.addEventListener('input',upd);f.custo.addEventListener('input',upd);upd();f.qtd.focus();
+  },
+  onSubmit:async d=>{
+    const m=byId('motos',d.motoId),q=Math.round(n0(d.qtd)),c=n0(d.custo);if(!m||q<=0)return 'Informe a quantidade comprada.';
+    const nc=r2((m.qtd*m.custo+q*c)/(m.qtd+q));
+    await putMany([['motos',{...m,qtd:m.qtd+q,custo:nc}],['lancs',{id:uid(),tipo:'compra',data:d.data,desc:'Compra de '+q+' un. · '+m.nome,valor:r2(q*c),qtd:q,motoId:m.id,motoNome:m.nome,cat:'Compra de estoque',forn:d.forn.trim()}]]);
+    toast('Estoque atualizado');
+  }});
+}
+function sheetVenda(pre){
+  pre=pre||{};const disp=S.motos.filter(m=>m.qtd>0);
+  if(!disp.length){toast(S.motos.length?'Sem estoque. Registre uma reposição.':'Cadastre uma moto primeiro');return}
+  const m0=disp.find(m=>m.id===pre.motoId)||disp[0];
+  openSheet({title:'Registrar venda',
+  body:`${sel('motoId','Moto',disp.map(m=>[m.id,m.nome+(m.cor?' · '+m.cor:'')+' ('+m.qtd+' un.)']),m0.id)}<div class="two">${num('qtd','Quantidade',1,{step:1,min:1,req:1})}${num('preco','Preço por unidade (R$)',m0.preco,{min:0,req:1})}</div>
+  <div class="two">${num('taxa','Frete ou taxa que você pagou (R$)',0,{min:0})}${sel('pgto','Pagamento',PGTO,'Pix')}</div>
+  <div class="two">${inp('data','Data',today(),{type:'date',req:1})}${inp('cliente','Cliente',pre.cliente||'')}</div>${inp('tel','WhatsApp do cliente',pre.tel||'',{type:'tel',inputmode:'tel'})}
+  <p class="hint" id="vh"></p>`,
+  save:'Registrar venda',
+  onMount:f=>{
+    const upd=()=>{const m=byId('motos',f.motoId.value),q=n0(f.qtd.value),p=n0(f.preco.value);if(!m)return;const rec=q*p,c=q*m.custo,t=n0(f.taxa.value);const l=rec-c-t;$('#vh').innerHTML='Receita '+brl(rec)+' · custo '+brl(c)+(t?' · taxa '+brl(t):'')+' · <b class="'+(l<0?'neg':'pos')+'">lucro '+brl(l)+'</b>'};
+    f.motoId.addEventListener('change',()=>{const m=byId('motos',f.motoId.value);if(m){f.preco.value=m.preco;f.qtd.max=m.qtd}upd()});
+    ['qtd','preco','taxa'].forEach(k=>f[k].addEventListener('input',upd));f.qtd.max=m0.qtd;upd();f.qtd.focus();
+  },
+  onSubmit:async d=>{
+    const m=byId('motos',d.motoId),q=Math.round(n0(d.qtd)),p=n0(d.preco);
+    if(!m)return 'Escolha a moto.';if(q<1)return 'Informe a quantidade.';if(q>m.qtd)return 'Só há '+m.qtd+' un. em estoque.';
+    const t=n0(d.taxa);
+    const items=[['motos',{...m,qtd:m.qtd-q}],['lancs',{id:uid(),tipo:'venda',data:d.data,desc:'Venda de '+q+' × '+m.nome,valor:r2(q*p),custo:r2(q*m.custo),preco:p,qtd:q,motoId:m.id,motoNome:m.nome,pgto:d.pgto,cliente:d.cliente.trim(),tel:d.tel.trim()}]];
+    if(t>0)items.push(['lancs',{id:uid(),tipo:'gasto',data:d.data,desc:'Frete ou taxa · '+m.nome,valor:t,cat:'Frete e entrega',motoId:m.id,motoNome:m.nome}]);
+    if(pre.leadId){const l=byId('leads',pre.leadId);if(l)items.push(['leads',{...l,status:'Fechado',prox:''}])}
+    await putMany(items);toast('Venda registrada e estoque atualizado');
+  }});
+}
+function sheetGasto(id){
+  const g=byId('lancs',id)||{};
+  openSheet({title:id?'Editar gasto':'Novo gasto',
+  body:`${inp('desc','Descrição',g.desc,{req:1,ph:'Ex.: Tráfego pago no Instagram'})}<div class="two">${num('valor','Valor (R$)',g.valor,{min:0,req:1})}${inp('data','Data',g.data||today(),{type:'date',req:1})}</div><div class="two">${sel('cat','Categoria',CATS_GASTO,g.cat||CATS_GASTO[0])}${sel('motoId','Moto (opcional)',motoOpts(true,'Geral'),g.motoId||'')}</div>`,
+  onDelete:id?async()=>delMany([['lancs',id]]):null,
+  onSubmit:async d=>{
+    if(!d.desc.trim())return 'Descreva o gasto.';const m=byId('motos',d.motoId);
+    await put('lancs',{...g,id:g.id||uid(),tipo:'gasto',data:d.data,desc:d.desc.trim(),valor:n0(d.valor),cat:d.cat,motoId:m?m.id:'',motoNome:m?m.nome:''});
+  }});
+}
+function sheetLanc(id){
+  const x=byId('lancs',id);if(!x)return;
+  if(x.tipo==='gasto')return sheetGasto(id);
+  const venda=x.tipo==='venda';
+  openSheet({title:venda?'Venda':'Compra de estoque',
+  body:`<div class="panel"><h3>${esc(x.desc)}</h3><p class="muted small">${fmtDate(x.data)}${x.pgto?' · '+esc(x.pgto):''}${x.cliente?' · '+esc(x.cliente):''}</p><dl class="kv"><div><dt>${venda?'Receita':'Total'}</dt><dd>${brl(x.valor)}</dd></div>${venda?`<div><dt>Custo</dt><dd>${brl(x.custo)}</dd></div><div><dt>Lucro</dt><dd class="${x.valor-x.custo<0?'neg':'pos'}">${brl(x.valor-x.custo)}</dd></div>`:`<div><dt>Unidades</dt><dd>${x.qtd}</dd></div>`}</dl></div><p class="hint">${venda?'Ao excluir, as '+x.qtd+' un. voltam para o estoque.':'Ao excluir, as '+x.qtd+' un. saem do estoque. O custo médio não é refeito.'}</p>`,
+  delLabel:'Excluir lançamento',
+  onDelete:async()=>{
+    const m=byId('motos',x.motoId);
+    if(m)await put('motos',{...m,qtd:Math.max(0,m.qtd+(venda?x.qtd:-x.qtd))});
+    await delMany([['lancs',id]]);
+  }});
+}
+function sheetCopy(id){
+  const c=byId('copys',id)||{};
+  openSheet({title:id?'Editar copy':'Nova copy',
+  body:`${inp('titulo','Título',c.titulo,{req:1,ph:'Ex.: Primeiro contato'})}<div class="two">${sel('cat','Categoria',CATS_COPY,c.cat||CATS_COPY[0])}${sel('motoId','Moto',motoOpts(true,'Qualquer moto'),c.motoId||'')}</div>
+  ${area('texto','Mensagem',c.texto,{rows:9,req:1,id:'ctexto'})}<div><p class="hint" style="margin-bottom:6px">Toque para inserir um campo que se preenche sozinho:</p><div class="vars">${VARS.map(v=>`<button type="button" data-var="${v}">{${v}}</button>`).join('')}</div></div>`,
+  onDelete:id?async()=>delMany([['copys',id]]):null,
+  onMount:f=>{
+    f.querySelectorAll('[data-var]').forEach(b=>b.addEventListener('click',()=>{const t=f.texto;const s=t.selectionStart==null?t.value.length:t.selectionStart,e=t.selectionEnd==null?s:t.selectionEnd;const ins='{'+b.dataset.var+'}';t.value=t.value.slice(0,s)+ins+t.value.slice(e);t.focus();t.setSelectionRange(s+ins.length,s+ins.length)}));
+    f.titulo.focus();
+  },
+  onSubmit:async d=>{if(!d.titulo.trim()||!d.texto.trim())return 'Preencha o título e a mensagem.';await put('copys',{...c,id:c.id||uid(),titulo:d.titulo.trim(),cat:d.cat,motoId:d.motoId,texto:d.texto})}});
+}
+function sheetAnuncio(id){
+  const a=byId('anuncios',id)||{};
+  if(!S.motos.length){toast('Cadastre uma moto primeiro');return}
+  openSheet({title:id?'Editar descrição':'Nova descrição',
+  body:`<div class="two">${sel('motoId','Moto',motoOpts(false),a.motoId||S.motos[0].id)}${sel('plat','Plataforma',PLATS,a.plat||PLATS[0])}</div><div><button type="button" class="btn sm" id="gen">Gerar a partir da ficha da moto</button></div>
+  ${inp('titulo','Título',a.titulo,{req:1})}${area('texto','Descrição',a.texto,{rows:9,req:1})}<p class="hint" id="cnt"></p>${inp('tags','Hashtags (opcional)',a.tags)}`,
+  onDelete:id?async()=>delMany([['anuncios',id]]):null,
+  onMount:f=>{
+    const cnt=()=>{$('#cnt').textContent=f.texto.value.length+' caracteres na descrição · '+f.titulo.value.length+' no título'};
+    f.texto.addEventListener('input',cnt);f.titulo.addEventListener('input',cnt);
+    $('#gen').addEventListener('click',()=>{const m=byId('motos',f.motoId.value);if(!m)return;const g=gerarAnuncio(m,f.plat.value);f.titulo.value=g.titulo;f.texto.value=g.texto;f.tags.value=g.tags;cnt();toast('Rascunho gerado. Ajuste o que quiser.')});
+    cnt();
+  },
+  onSubmit:async d=>{if(!d.titulo.trim()||!d.texto.trim())return 'Preencha título e descrição.';await put('anuncios',{...a,id:a.id||uid(),motoId:d.motoId,plat:d.plat,titulo:d.titulo.trim(),texto:d.texto,tags:d.tags.trim(),criado:a.criado||today()+uid()})}});
+}
+
+async function prepImage(file,max,q){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('img'));i.src=url});
+    const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+    const w=Math.max(1,Math.round(img.naturalWidth*k)),h=Math.max(1,Math.round(img.naturalHeight*k));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+    return{blob,w,h};
+  }finally{URL.revokeObjectURL(url)}
+}
+const toDataUrl=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+function dataUrlToBlob(u){const p=u.split(',');const mime=(p[0].match(/:(.*?);/)||[])[1]||'image/jpeg';const bin=atob(p[1]);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:mime})}
+function sheetArte(){
+  openSheet({title:'Adicionar arte',
+  body:`<label class="fld"><span>Imagem</span><input type="file" name="arquivo" id="arq" accept="image/*" required></label><img id="pv" class="preview" alt="" hidden>
+  <div class="two">${sel('motoId','Moto',motoOpts(true,'Geral'),'')}${sel('formato','Formato',FORMATOS.map(f=>[f[0],f[1]]),'feed')}</div>${inp('nota','Nota (opcional)','',{ph:'Ex.: promoção de novembro'})}${assetsApi?'':'<p class="hint">Sem armazenamento de arquivos nesta visualização. A imagem será reduzida e guardada junto com os dados.</p>'}`,
+  save:'Guardar arte',
+  onMount:f=>{$('#arq').addEventListener('change',()=>{const fl=$('#arq').files[0];const p=$('#pv');if(fl){p.src=URL.createObjectURL(fl);p.hidden=false}else p.hidden=true})},
+  onSubmit:async(d,f)=>{
+    const fl=f.arquivo.files[0];if(!fl)return 'Escolha uma imagem.';
+    const m=byId('motos',d.motoId);const base={id:uid(),motoId:m?m.id:'',formato:d.formato,nota:d.nota.trim()};
+    if(assetsApi){
+      const{blob}=await prepImage(fl,1920,.86);
+      const up=await assetsApi.upload(blob,{type:'image/jpeg'});
+      await put('artes',{...base,assetId:up.id});
+    }else{
+      let q=.6,du='';
+      for(let i=0;i<4;i++){const{blob}=await prepImage(fl,720-i*100,q);du=await toDataUrl(blob);if(du.length<190000)break;q-=.1}
+      if(du.length>=230000)return 'A imagem ficou grande demais. Tente uma menor.';
+      await put('artes',{...base,img:du});
+    }
+    toast('Arte guardada');
+  }});
+}
+function sheetArteView(id){
+  const a=byId('artes',id);if(!a)return;
+  const m=byId('motos',a.motoId);const f=FORMATOS.find(x=>x[0]===a.formato)||FORMATOS[3];const src=a.img||('/_blob/'+a.assetId);
+  openSheet({title:(m?m.nome:'Arte geral')+' · '+f[1],
+  body:`<img class="preview" src="${esc(src)}" alt="Arte ${esc(f[1])}" style="max-height:340px">${a.nota?`<p>${esc(a.nota)}</p>`:''}${dl?'<div><button type="button" class="btn pri" id="asave">Salvar imagem</button></div>':'<p class="hint">Para salvar a imagem, toque e segure sobre ela.</p>'}`,
+  delLabel:'Excluir arte',
+  onDelete:async()=>{if(a.assetId&&assetsApi){try{await assetsApi.delete(a.assetId)}catch(e){console.error(e)}}await delMany([['artes',id]])},
+  onMount:()=>{const b=$('#asave');if(b)b.addEventListener('click',async()=>{try{const blob=a.img?dataUrlToBlob(a.img):await fetch(src).then(r=>r.blob());await dl.save({filename:((m?m.nome:'arte')+'-'+f[0]).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg',data:blob})}catch(e){toast('Não consegui salvar a imagem')}})},
+  noFocus:true});
+}
+function sheetLead(id,pre){
+  const l=byId('leads',id)||pre||{};
+  openSheet({title:id?'Editar cliente':'Novo cliente',
+  body:`${inp('nome','Nome',l.nome,{req:1})}<div class="two">${inp('tel','WhatsApp',l.tel,{type:'tel',inputmode:'tel',ph:'(81) 99999-9999'})}${sel('motoId','Moto de interesse',motoOpts(true,'Ainda não sabe'),l.motoId||'')}</div><div class="two">${sel('status','Situação',STATUS,l.status||'Novo')}${inp('prox','Chamar de novo em',l.prox,{type:'date'})}</div>${area('obs','Anotações',l.obs,{rows:3})}`,
+  onDelete:id?async()=>delMany([['leads',id]]):null,
+  onSubmit:async d=>{if(!d.nome.trim())return 'Informe o nome.';await put('leads',{...l,id:l.id||uid(),nome:d.nome.trim(),tel:d.tel.trim(),motoId:d.motoId,status:d.status,prox:d.prox,obs:d.obs.trim()})}});
+}
+function exemplos(){
+  const t=today();
+  const m1={id:uid(),nome:'Urbana 800',cor:'Preta',potencia:800,bateria:'48V 20Ah',autonomia:45,vel:32,custo:2600,preco:3990,qtd:3,minimo:2,obs:'',ex:true};
+  const m2={id:uid(),nome:'Cargo 1000',cor:'Cinza',potencia:1000,bateria:'60V 20Ah',autonomia:60,vel:32,custo:3400,preco:5290,qtd:1,minimo:1,obs:'',ex:true};
+  const m3={id:uid(),nome:'Sport 1500',cor:'Vermelha',potencia:1500,bateria:'72V 24Ah',autonomia:70,vel:45,custo:4300,preco:6490,qtd:2,minimo:1,obs:'',ex:true};
+  const cp=(titulo,cat,texto)=>['copys',{id:uid(),titulo,cat,motoId:'',texto,ex:true}];
+  const g1=gerarAnuncio(m1,'Instagram'),g2=gerarAnuncio(m2,'OLX');
+  putMany([['motos',m1],['motos',m2],['motos',m3],
+   cp('Primeiro contato','Primeiro contato','Oi {nome}! Tudo bem? Vi que você se interessou pela {modelo}. Posso te passar os detalhes?'),
+   cp('Ficha técnica','Ficha técnica','*{modelo}* ({cor})\n⚡ Potência: {potencia}\n🔋 Bateria: {bateria}\n📏 Autonomia: {autonomia}\n🚀 Velocidade máxima: {velocidade}\n\nQuer ver mais fotos?'),
+   cp('Preço à vista','Preço e pagamento','A {modelo} está por *{preco}* à vista no Pix. Também parcelo no cartão, com a taxa da maquininha. Posso reservar uma pra você?'),
+   cp('Precisa de habilitação?','Dúvidas e objeções','Boa pergunta! Autopropelidos dentro do limite (1000 W e 32 km/h) não exigem CNH nem emplacamento. A {modelo} tem {potencia} e chega a {velocidade}.'),
+   cp('Follow-up de 2 dias','Follow-up','Oi {nome}, passando pra saber se ficou alguma dúvida sobre a {modelo}. Ainda tenho {estoque} unidade(s) disponível(is).'),
+   cp('Obrigado pela compra','Pós-venda','Obrigado pela compra, {nome}! Qualquer dúvida sobre uso, carga da bateria ou garantia, é só me chamar por aqui.'),
+   ['anuncios',{id:uid(),motoId:m1.id,plat:'Instagram',titulo:g1.titulo,texto:g1.texto,tags:g1.tags,criado:t+'a',ex:true}],
+   ['anuncios',{id:uid(),motoId:m2.id,plat:'OLX',titulo:g2.titulo,texto:g2.texto,tags:'',criado:t+'b',ex:true}],
+   ['lancs',{id:uid(),tipo:'venda',data:addDays(t,-6),desc:'Venda de 1 × Urbana 800',valor:3990,custo:2600,preco:3990,qtd:1,motoId:m1.id,motoNome:m1.nome,pgto:'Pix',cliente:'Cliente exemplo',tel:'',ex:true}],
+   ['lancs',{id:uid(),tipo:'gasto',data:addDays(t,-4),desc:'Tráfego pago no Instagram',valor:120,cat:'Anúncio e tráfego',motoId:'',motoNome:'',ex:true}],
+   ['lancs',{id:uid(),tipo:'gasto',data:addDays(t,-6),desc:'Frete da entrega',valor:85,cat:'Frete e entrega',motoId:m1.id,motoNome:m1.nome,ex:true}],
+   ['leads',{id:uid(),nome:'Cliente exemplo',tel:'(81) 99999-0000',motoId:m2.id,status:'Conversando',prox:t,obs:'Pediu o preço da Cargo 1000.',ex:true}]]).then(()=>toast('Exemplos carregados'));
+}
+function sheetBackup(){
+  const temEx=COLS.some(c=>S[c].some(x=>x.ex));
+  openSheet({title:'Backup',
+  body:`<p class="muted">${mode==='db'?'Seus dados já ficam salvos na nuvem. O backup é uma cópia extra em arquivo.':'Seus dados ficam só neste navegador. Se limpar os dados do navegador, eles somem. Baixe uma cópia de vez em quando.'}</p><p class="hint">As imagens das artes ficam guardadas à parte e não entram no arquivo.</p>
+  <div class="tools"><button type="button" class="btn pri" id="bk">Baixar backup</button><label class="btn" style="cursor:pointer">Restaurar de arquivo<input type="file" id="rs" accept=".json,application/json" hidden></label>${temEx?'<button type="button" class="btn danger" id="clr">Apagar exemplos</button>':''}</div><p class="hint" id="bh"></p>`,
+  noFocus:true,
+  onMount:()=>{
+    const json=()=>JSON.stringify({app:'central-das-motos',v:1,exportado:new Date().toISOString(),...Object.fromEntries(COLS.map(c=>[c,S[c]]))},null,1);
+    $('#bk').addEventListener('click',async()=>{
+      if(dl){try{const r=await dl.save({filename:'central-das-motos-'+today()+'.json',data:json()});$('#bh').textContent=r&&r.status==='saved'?'Backup salvo.':'Pedido de salvar enviado.'}catch(e){$('#bh').textContent='Não foi possível salvar o arquivo agora.'}}
+      else{closeSheet();openSheet({title:'Copie o backup',body:'<textarea id="manual" rows="10" readonly>'+esc(json())+'</textarea><p class="hint">Cole em um arquivo de texto e guarde. Para restaurar, salve como .json.</p>',onMount:f=>{const t=f.querySelector('#manual');t.focus();t.select()}})}
+    });
+    $('#rs').addEventListener('change',async e=>{
+      const fl=e.target.files[0];if(!fl)return;
+      try{
+        const o=JSON.parse(await fl.text());const items=[];
+        COLS.forEach(c=>{if(Array.isArray(o[c]))o[c].forEach(x=>{if(x&&x.id)items.push([c,x])})});
+        if(!items.length){$('#bh').textContent='Esse arquivo não tem dados da Central das Motos.';return}
+        await putMany(items);$('#bh').textContent=items.length+' itens importados. O que já existia foi mantido.';
+      }catch(ex){$('#bh').textContent='Não consegui ler esse arquivo.'}
+    });
+    const c=$('#clr');if(c)c.addEventListener('click',async()=>{await delMany(COLS.flatMap(k=>S[k].filter(x=>x.ex).map(x=>[k,x.id])));closeSheet();toast('Exemplos apagados')});
+  }});
+}
+
+/* ---------- eventos ---------- */
+function act(a,d){
+  switch(a){
+    case 'set':UI[d.k]=d.v;render();break;
+    case 'moto-new':sheetMoto();break;
+    case 'moto-edit':sheetMoto(d.id);break;
+    case 'repor':sheetRepor(d.id);break;
+    case 'venda':sheetVenda({motoId:d.id});break;
+    case 'gasto-new':sheetGasto();break;
+    case 'lanc':sheetLanc(d.id);break;
+    case 'copy-new':sheetCopy();break;
+    case 'copy-edit':sheetCopy(d.id);break;
+    case 'copy-copy':{const c=byId('copys',d.id);if(c)copyText(fill(c.texto,c.motoId?byId('motos',c.motoId):ctxMoto(),UI.ctx));break}
+    case 'anu-new':sheetAnuncio();break;
+    case 'anu-edit':sheetAnuncio(d.id);break;
+    case 'anu-copy':{const a2=byId('anuncios',d.id);if(a2)copyText(a2.titulo+'\n\n'+a2.texto+(a2.tags?'\n\n'+a2.tags:''));break}
+    case 'arte-new':sheetArte();break;
+    case 'arte-edit':sheetArteView(d.id);break;
+    case 'lead-new':sheetLead();break;
+    case 'lead-edit':sheetLead(d.id);break;
+    case 'lead-venda':{const l=byId('leads',d.id);if(l)sheetVenda({motoId:l.motoId,cliente:l.nome,tel:l.tel,leadId:l.id});break}
+    case 'backup':sheetBackup();break;
+    case 'exemplos':exemplos();break;
+  }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)act(b.dataset.act,b.dataset)});
+function onBind(e){
+  const t=e.target,b=t.dataset&&t.dataset.bind;if(!b)return;
+  if(b.startsWith('ctx.'))UI.ctx[b.slice(4)]=t.value;else UI[b]=t.value;
+  if(b==='ctx.motoId'){try{localStorage.setItem(KEY+':ctx',t.value)}catch(x){}}
+  if(t.dataset.refresh==='list')renderList();else if(t.dataset.refresh==='view')render();
+}
+document.addEventListener('input',onBind);
+document.addEventListener('change',onBind);
+function route(){
+  const h=location.hash.slice(1);const t=TABS.some(x=>x[0]===h)?h:'painel';
+  if(t!==UI.tab){UI.tab=t;UI.q='';}
+  render();window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- início ---------- */
+async function use(n){try{return window.claude&&window.claude.use?await window.claude.use(n):null}catch(e){return null}}
+async function init(){
+  try{UI.ctx.motoId=localStorage.getItem(KEY+':ctx')||''}catch(e){}
+  route();
+  const[d,a,dn]=await Promise.all([use('db'),use('assets'),use('downloads')]);
+  assetsApi=a;dl=dn;
+  if(!d){mode='local';loadLocal();render();return}
+  db=d;mode='db';
+  const t=setTimeout(()=>{if(!ready()){slow=true;render()}},10000);
+  COLS.forEach(c=>{
+    db.collection(c).onSnapshot(snap=>{
+      S[c]=snap.docs.map(x=>({...x.data(),id:x.id}));loaded[c]=true;
+      if(ready())clearTimeout(t);render();
+    },err=>{console.error(err);slow=true;render()});
+  });
+  render();
+}
+init();
+})();
+</script>
+
+</body></html>
